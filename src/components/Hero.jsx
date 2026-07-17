@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from 'react'
+import NeuralMonolith from './NeuralMonolith'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -35,58 +35,46 @@ const SOCIAL_LINKS = [
   },
 ]
 
-const HERO_WORDS = 'Turning complex business challenges into production-ready AI systems.'.split(' ')
-
 export default function Hero() {
-  const portraitRef = useRef(null)
-  const [offset, setOffset] = useState(0)
-
-  useEffect(() => {
-    const onScroll = () => setOffset(window.scrollY)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
     <section id="hero" className="hero-block">
       <div className="section-wrap">
         <div className="hero-grid">
           <div className="hero-copy">
-            <span className="section-eyebrow">Founding Engineer · AI/ML</span>
-            <h1 className="hero-title">
-              {HERO_WORDS.map((word, i) => (
-                <span
-                  key={i}
-                  className="hero-word"
-                  style={{ animationDelay: `${0.15 + i * 0.08}s` }}
-                >
-                  {word}
-                </span>
-              ))}
-            </h1>
-            <p className="hero-summary">
-              I am Soumyadeep Bhattacharjee — 5+ years leading end-to-end
-              Generative AI initiatives, from retrieval pipelines and agentic
-              workflows to on-device ML and privacy-preserving deployments.
-              Founding engineer at a VC-backed AI startup, working directly
-              with executive leadership.
-            </p>
-          </div>
-
-          <aside className="hero-side">
-            <div
-              ref={portraitRef}
-              className="hero-portrait-frame"
-              style={{ transform: `translateY(${offset * 0.04}px)` }}
-            >
-              <img
-                src={`${BASE}assets/GitHub.jpg`}
-                alt="Soumyadeep Bhattacharjee"
-                className="hero-portrait"
-              />
+            <div className="hero-kicker-row">
+              <span className="section-eyebrow">Founding Engineer · AI/ML</span>
+              <span className="hero-availability font-mono">
+                <i aria-hidden="true" /> Munich / DE
+              </span>
             </div>
 
-            <div className="hero-side-socials">
+            <h1 className="hero-name" aria-label="Soumyadeep Bhattacharjee">
+              <span>Soumyadeep</span>
+              <span className="hero-name-serif">Bhattacharjee.</span>
+            </h1>
+
+            <p className="hero-statement">
+              I build AI systems that survive the real world.
+            </p>
+            <p className="hero-summary">
+              Five-plus years turning complex business challenges into
+              production-ready intelligence — from retrieval pipelines and
+              agentic workflows to on-device ML and privacy-preserving deployments.
+            </p>
+
+            <div className="hero-actions">
+              <a href="#projects" className="monastic-button monastic-button-primary">
+                Explore selected work
+                <svg aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+                </svg>
+              </a>
+              <a href="#experience" className="monastic-button">
+                Read experience
+              </a>
+            </div>
+
+            <div className="hero-socials" aria-label="Social links">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.label}
@@ -94,12 +82,29 @@ export default function Hero() {
                   target={link.url.startsWith('mailto') ? undefined : '_blank'}
                   rel={link.url.startsWith('mailto') ? undefined : 'noopener noreferrer'}
                   aria-label={link.label}
-                  className="hero-social-icon"
-                  style={{ '--icon-color': link.color }}
+                  className="hero-social-link"
                 >
-                  {link.icon}
+                  <span>{link.icon}</span>
+                  {link.label}
                 </a>
               ))}
+            </div>
+          </div>
+
+          <aside className="hero-side" aria-label="Interactive profile visual">
+            <NeuralMonolith />
+            <div className="hero-portrait-chip">
+              <img
+                src={`${BASE}assets/GitHub.jpg`}
+                alt="Soumyadeep Bhattacharjee"
+                className="hero-portrait"
+                width="480"
+                height="520"
+              />
+              <div>
+                <span className="font-mono">HUMAN / 01</span>
+                <p>Engineering intelligence<br />with product judgment.</p>
+              </div>
             </div>
           </aside>
         </div>
@@ -107,43 +112,32 @@ export default function Hero() {
         <div className="hero-details">
           <div className="hero-meta">
             <div>
-              <span className="hero-meta-label">Based in</span>
-              <p>Munich, Germany</p>
+              <span className="hero-meta-label">01 / Systems</span>
+              <p>Generative AI, RAG and agentic infrastructure</p>
             </div>
             <div>
-              <span className="hero-meta-label">Focus</span>
-              <p>Generative AI, Agentic Systems, MLOps</p>
+              <span className="hero-meta-label">02 / Edge</span>
+              <p>On-device inference and model optimization</p>
             </div>
             <div>
-              <span className="hero-meta-label">Experience</span>
-              <p>5+ years across startups, research labs, and enterprise AI</p>
+              <span className="hero-meta-label">03 / Delivery</span>
+              <p>Research-to-production execution and technical leadership</p>
             </div>
           </div>
 
           <div className="hero-note">
-            <p className="hero-note-label">Approach</p>
+            <p className="hero-note-label">Current signal</p>
             <p className="hero-note-text">
-              Translate business needs into measurable AI solutions —
-              collaborating with cross-cultural teams and managing delivery
-              of enterprise systems end-to-end.
+              Founding engineer at a VC-backed AI startup, working directly
+              with executive leadership and cross-cultural teams.
             </p>
           </div>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-4">
-          <a href="#projects" className="monastic-button monastic-button-primary">
-            View selected projects
-          </a>
-          <a href="#experience" className="monastic-button">
-            Read experience
-          </a>
-        </div>
-
         <div className="hero-baseline">
           <div className="baseline-rule" />
-          <p>
-            Engineering depth. Product judgment. Quiet execution.
-          </p>
+          <p className="font-mono">Scroll to enter the system</p>
+          <span className="hero-scroll-mark" aria-hidden="true" />
         </div>
       </div>
     </section>

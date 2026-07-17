@@ -93,13 +93,8 @@ export default function Experience() {
           className={`fade-in ${headingVisible ? 'visible' : ''}`}
         >
           <span className="section-eyebrow">Experience</span>
-          <div className="section-heading-row">
+          <div className="section-heading-row section-heading-row-single">
             <h2 className="section-title">Built across startups, research labs, and enterprise delivery.</h2>
-            <p className="section-intro">
-              From founding a VC-backed AI startup working with Silicon Valley
-              leadership, to deep learning research at Sony and Fraunhofer,
-              to enterprise software at Nomura.
-            </p>
           </div>
         </div>
 

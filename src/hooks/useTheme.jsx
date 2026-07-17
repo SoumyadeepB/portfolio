@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
+import { flushSync } from 'react-dom'
 
 const ThemeContext = createContext()
 
@@ -20,7 +21,30 @@ export function ThemeProvider({ children }) {
     localStorage.setItem('portfolio-theme', theme)
   }, [theme])
 
-  const toggle = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+  const toggle = (event) => {
+    const nextTheme = theme === 'light' ? 'dark' : 'light'
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (!document.startViewTransition || reduceMotion) {
+      setTheme(nextTheme)
+      return
+    }
+
+    const x = event?.clientX ?? window.innerWidth - 32
+    const y = event?.clientY ?? 32
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    )
+
+    document.documentElement.style.setProperty('--theme-x', `${x}px`)
+    document.documentElement.style.setProperty('--theme-y', `${y}px`)
+    document.documentElement.style.setProperty('--theme-radius', `${radius}px`)
+
+    document.startViewTransition(() => {
+      flushSync(() => setTheme(nextTheme))
+    })
+  }
 
   return (
     <ThemeContext.Provider value={{ theme, toggle }}>

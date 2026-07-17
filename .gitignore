@@ -8,3 +8,6 @@ profile/*
 
 # Run script
 start-docker.sh
+
+# skills
+.codex

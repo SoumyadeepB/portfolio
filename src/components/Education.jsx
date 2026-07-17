@@ -47,13 +47,8 @@ function SectionHeading({ title }) {
       className={`fade-in ${visible ? 'visible' : ''}`}
     >
       <span className="section-eyebrow">{title}</span>
-      <div className="section-heading-row">
+      <div className="section-heading-row section-heading-row-single">
         <h2 className="section-title">Foundations in computer science, ML, and systems thinking.</h2>
-        <p className="section-intro">
-          M.Sc. in Computer Science from Universität Stuttgart with a focus on
-          intelligent systems and deep learning, built on a B.Tech. foundation
-          in algorithms and systems architecture.
-        </p>
       </div>
     </div>
   )

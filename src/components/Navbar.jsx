@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { useTheme } from '../hooks/useTheme'
 
 const NAV_LINKS = [
@@ -36,29 +36,55 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeId, setActiveId] = useState('hero')
 
-  const updateActive = useCallback(() => {
-    const ids = NAV_LINKS.map((l) => l.href.slice(1))
-    let current = ids[0]
-    for (const id of ids) {
-      const el = document.getElementById(id)
-      if (el && el.getBoundingClientRect().top <= 120) current = id
+  useEffect(() => {
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 40)
+        frame = 0
+      })
     }
-    setActiveId(current)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 50)
-      updateActive()
+    const sections = NAV_LINKS
+      .map((link) => document.querySelector(link.href))
+      .filter(Boolean)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible) setActiveId(visible.target.id)
+      },
+      { rootMargin: '-18% 0px -64% 0px', threshold: [0, 0.1, 0.35] },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    updateActive()
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [updateActive])
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
 
   return (
     <nav
       className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}
+      aria-label="Primary navigation"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <a href="#hero" className="navbar-brand">
@@ -84,6 +110,8 @@ export default function Navbar() {
             className="nav-mobile-btn"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             <svg
               className="w-6 h-6"
@@ -112,12 +140,12 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="navbar-mobile-menu">
+        <div id="mobile-navigation" className="navbar-mobile-menu">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="navbar-mobile-link"
+              className={`navbar-mobile-link ${activeId === link.href.slice(1) ? 'navbar-mobile-link-active' : ''}`}
               onClick={() => setMenuOpen(false)}
             >
               {link.label}

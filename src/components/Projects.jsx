@@ -106,6 +106,11 @@ export default function Projects() {
   return (
     <section id="projects" className="section-block">
       <div className="section-wrap">
+        <div className="project-signal" aria-hidden="true">
+          <span>01</span>
+          <i />
+          <span>SELECTED SYSTEMS</span>
+        </div>
         <div
           ref={headingRef}
           className={`fade-in ${headingVisible ? 'visible' : ''}`}
