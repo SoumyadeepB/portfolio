@@ -1,0 +1,68 @@
+export const PROJECTS = Object.freeze([
+  {
+    slug: 'rag-platform',
+    file: '~/projects/genai-rag-platform.ts',
+    title: 'Generative AI & RAG Platform',
+    category: 'Production AI System',
+    summary: 'Core platform contributing ~90% of the initial production codebase across ML systems, backend, and frontend — retrieval pipelines, orchestration layers, and integrations for scalable AI applications.',
+    stack: ['Python', 'AWS', 'RAG', 'LLM Ops', 'WandB', 'LangSmith'],
+    log: [
+      'Designed the initial production codebase and shipped the first end-to-end platform foundation.',
+      'Connected retrieval, orchestration, and frontend workflows into a single operator-ready system.',
+      'Established experimentation and observability practices using Weights & Biases and LangSmith.',
+    ],
+  },
+  {
+    slug: 'agentic-erp',
+    file: '~/projects/agentic-erp-workflows.yaml',
+    title: 'Agentic ERP Workflows',
+    category: 'Automation Infrastructure',
+    summary: 'Autonomous AI workflows integrated with ERP systems, automating CRM, quotation, invoicing, and customer support for SME clients using memory-augmented architectures.',
+    stack: ['LangChain', 'LangGraph', 'mem0', 'ERP', 'Automation'],
+    log: [
+      'Mapped business operations into agentic flows with clear tool boundaries.',
+      'Integrated operational systems to reduce repetitive back-office work for SME clients.',
+      'Balanced automation with reliability, traceability, and user trust.',
+    ],
+  },
+  {
+    slug: 'on-device-ml',
+    file: '~/projects/on-device-ml-optimization.py',
+    title: 'On-Device ML & Model Optimization',
+    category: 'Edge AI / MLOps',
+    summary: 'End-to-end pipelines to convert and optimize PyTorch models into Core ML for low-latency, resource-efficient inference on Apple hardware (CPU, GPU, Neural Engine).',
+    stack: ['PyTorch', 'Core ML', 'Apache TVM', 'Quantization'],
+    log: [
+      'Designed and deployed ML models for on-device inference across iOS and macOS environments.',
+      'Led model optimization — quantization, pruning, graph-level transformations — reducing memory footprint.',
+      'Compiled and autotuned small language models (SLMs) on-device using Apache TVM.',
+      'Built secure deployment workflows with model encryption for IP protection.',
+    ],
+  },
+  {
+    slug: 'federated-learning',
+    file: '~/projects/federated-learning-poc.py',
+    title: 'Federated Learning PoC',
+    category: 'Privacy-Preserving AI',
+    summary: 'Proof-of-concept for privacy-preserving on-device ML using federated learning, contributing to securing German R&D funding (Forschungszulage).',
+    stack: ['Python', 'PyTorch', 'Federated Learning', 'Privacy'],
+    log: [
+      'Developed federated learning proof-of-concepts for privacy-preserving on-device ML.',
+      'Contributed to securing German R&D funding through technical demonstrations.',
+      'Represented the company at research conferences on privacy-preserving AI and document intelligence.',
+    ],
+  },
+  {
+    slug: 'voice-cloning',
+    file: '~/research/zero-shot-voice-cloning.ipynb',
+    title: 'Zero-Shot Voice Cloning',
+    category: 'Deep Learning Research · Sony R&D',
+    summary: "Algorithm to simulate a target speaker's voice in a zero-shot setting using only a few seconds of untranscribed speech — developed as a Master Thesis at Sony R&D Center Europe.",
+    stack: ['PyTorch', 'Speech Synthesis', 'Deep Learning'],
+    log: [
+      'Explored robust speaker representation with extremely small sample windows.',
+      'Focused on signal quality, generalization, and speaker identity preservation.',
+      'Delivered as a completed Master Thesis at Universität Stuttgart.',
+    ],
+  },
+])

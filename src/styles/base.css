@@ -1,0 +1,117 @@
+/* ===== BASE ===== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.48), transparent 24%),
+    linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  transition: background 0.4s ease, color 0.35s ease;
+  overflow-x: clip;
+}
+
+[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.02), transparent 24%),
+    linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+/* ===== ANIMATIONS ===== */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 1 — Hero word-by-word stagger */
+.hero-word {
+  display: inline-block;
+  margin-right: 0.3em;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: hero-word-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hero-word-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 4 — Section eyebrow line draw-in */
+.fade-in .section-eyebrow::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.fade-in.visible .section-eyebrow::before {
+  transform: scaleX(1);
+}
+
+/* 5 — Terminal cursor blink */
+.terminal-cursor {
+  display: inline-block;
+  width: 0.55rem;
+  height: 1.1em;
+  margin-left: 0.25rem;
+  background: #74c17c;
+  vertical-align: text-bottom;
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* 6 — Skill tag staggered cascade */
+.skill-tag-stagger {
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-tag-stagger.skill-tag-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 7 — Portrait spotlight breathing */
+@keyframes spotlight-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.hero-portrait-frame::before {
+  animation: spotlight-breathe 5s ease-in-out infinite;
+}
+
+/* ===== SURFACE & GRID OVERLAY ===== */
+
+.app-surface {
+  position: relative;
+}
+
+.app-surface::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 36px;
+  opacity: 0.35;
+  z-index: 0;
+}

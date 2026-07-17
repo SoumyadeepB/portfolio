@@ -1,0 +1,88 @@
+@media (max-width: 1040px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.72fr);
+    gap: 2.5rem;
+  }
+
+  .hero-name { font-size: clamp(3.7rem, 7vw, 6.2rem); }
+}
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-copy { max-width: 46rem; }
+  .hero-side { width: min(100%, 36rem); margin: 1rem auto 0; }
+  .hero-name { font-size: clamp(4rem, 12vw, 7.2rem); }
+  .hero-name-serif { margin-left: clamp(1rem, 11vw, 5rem); }
+}
+
+@media (max-width: 640px) {
+  .greeting-index,
+  .greeting-footer { font-size: 0.55rem; }
+  .greeting-footer span:last-child { display: none; }
+  .greeting-word { font-size: clamp(3.3rem, 18vw, 6.5rem); }
+
+  .hero-block {
+    min-height: auto;
+    padding-top: 7.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero-kicker-row { align-items: flex-start; }
+  .hero-availability { max-width: 7rem; text-align: right; line-height: 1.5; }
+  .hero-name { margin-top: 2.5rem; font-size: clamp(3.45rem, 17.1vw, 5.5rem); }
+  .hero-name-serif { margin-left: 0.4rem; }
+  .hero-statement { margin-top: 2.5rem; }
+  .hero-summary { font-size: 0.95rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .monastic-button { width: 100%; }
+  .hero-socials { flex-direction: row; align-items: center; gap: 1rem; }
+  .hero-social-link { font-size: 0.65rem; }
+  .hero-social-link svg { width: 1rem; height: 1rem; }
+
+  .hero-side { padding-bottom: 2.4rem; }
+  .neural-monolith { border-radius: 1.5rem; }
+  .hero-portrait-chip { left: 0.75rem; width: min(15rem, 76%); }
+  .core-readout { left: 1rem; right: 1rem; font-size: 0.5rem; }
+  .core-readout-bottom span:last-child { display: none; }
+  .core-stack { width: 48%; height: 54%; }
+  .hero-details { margin-top: 4rem; }
+  .hero-baseline { align-items: flex-start; }
+  .hero-baseline p { line-height: 1.5; }
+  .project-signal { margin-bottom: 2.5rem; }
+
+  .navbar-brand {
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-in,
+  .skill-tag-stagger,
+  .hero-word {
+    opacity: 1;
+    transform: none;
+  }
+
+  .core-field,
+  .core-stack {
+    transform: none;
+  }
+
+  .core-stack { transform: translate(-50%, -50%); }
+
+  ::view-transition-new(root) { animation: none; clip-path: none; }
+}
