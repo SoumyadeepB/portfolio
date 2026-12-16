@@ -24,8 +24,9 @@ html:has(.reader[open]) { overflow: hidden; }
 .reader button, .reader select { cursor: pointer; min-height: 44px; }
 .reader select { background: var(--bg-primary); border-radius: 2rem; padding: 0 1rem; color: inherit; border: 1px solid var(--border-primary); }
 .reader-bar button span { font-size: 1.4rem; vertical-align: middle; }
-.reader-controls { justify-content: center; gap: 1.5rem; }
-.reader-controls button {
+.reader-count { position: absolute; left: 50%; transform: translateX(-50%); }
+.reader-controls { justify-content: center; gap: clamp(0px, 4vw, 3rem); padding: 0 6px; }
+.reader-controls > button {
   font: 1.5rem var(--editorial);
   width: 46px;
   border-radius: 50%;
@@ -33,6 +34,43 @@ html:has(.reader[open]) { overflow: hidden; }
 }
 .reader button:hover:not(:disabled) { color: var(--accent); }
 .reader-controls button:disabled { opacity: .28; cursor: default; }
+.reader-dots { display: flex; flex: 0 1 22rem; }
+.reader-dots button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  --dot: var(--text-primary);
+}
+.reader-dots button:nth-child(2) { --dot: #dc8579; }
+.reader-dots button:nth-child(3) { --dot: #76a27b; }
+.reader-dots button:nth-child(4) { --dot: #4896b3; }
+.reader-dots button:nth-child(5) { --dot: #d69a42; }
+.reader-dots button:nth-child(6) { --dot: #aa6592; }
+.reader-dots button:nth-child(7) { --dot: #6874a4; }
+.reader-dots button::before, .reader-dots button::after {
+  content: "";
+  grid-area: 1 / 1;
+  border-radius: 50%;
+  transition: transform .32s var(--ease-out), opacity .22s;
+}
+.reader-dots button::before { width: 9px; height: 9px; background: var(--dot); }
+.reader-dots button::after {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--dot);
+  opacity: 0;
+  transform: scale(.6);
+}
+.reader-dots button:hover::before { transform: scale(1.35); }
+.reader-dots button[aria-current]::before { transform: scale(1.85); }
+.reader-dots button[aria-current]::after { opacity: .8; transform: scale(1); }
+@media (max-width: 500px) {
+  .reader-controls { gap: 0; }
+  .reader-controls > button { flex: 0 0 44px; }
+  .reader-bar { padding-inline: 2vw; font-size: .7rem; }
+  .reader-bar select { padding: 0 .4rem; }
+  .reader-count { position: static; transform: none; }
+}
 .reader-stage { display: grid; place-items: center; min-height: 0; grid-template-rows: 100%; }
 .reader-cover {
   position: relative;

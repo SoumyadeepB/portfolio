@@ -5,6 +5,7 @@ import { contents, pages } from './pages'
 import './reader.css'
 
 const narrow = window.matchMedia('(max-width: 800px)')
+const stops = [{ name: 'Cover', page: -1 }, ...contents]
 const number = n => String(n).padStart(2, '0')
 
 function Landscape() {
@@ -51,6 +52,7 @@ export default function BookReader({ onClose }) {
   const step = single ? 1 : 2
   const start = position < 0 ? -1 : position - position % step
   const cover = start < 0
+  const chapter = cover ? 'Cover' : pages[position].name
   const last = start + step >= pages.length
   const forward = previous < start
 
@@ -90,11 +92,11 @@ export default function BookReader({ onClose }) {
   return createPortal(
     <dialog ref={dialog} className="reader" aria-label="Portfolio book" onCancel={onClose} onKeyDown={keydown}>
       <div className="reader-bar">
-        <select aria-label="Jump to chapter" value={cover ? 'Cover' : pages[position].name}
-          onChange={e => go(contents.find(item => item.name === e.target.value)?.page ?? -1)}>
-          <option>Cover</option>
-          {contents.map(item => <option key={item.name}>{item.name}</option>)}
+        <select aria-label="Jump to chapter" value={chapter}
+          onChange={e => go(stops[e.target.selectedIndex].page)}>
+          {stops.map(item => <option key={item.name}>{item.name}</option>)}
         </select>
+        <span className="reader-count" aria-live="polite">{cover ? 'Open book' : `${number(start + 1)}${single ? '' : ' – ' + number(start + 2)} / ${pages.length}`}</span>
         <button onClick={onClose}>Close book <span aria-hidden="true">×</span></button>
       </div>
       <div className="reader-stage"
@@ -130,7 +132,13 @@ export default function BookReader({ onClose }) {
       </div>
       <div className="reader-controls">
         <button disabled={cover} onClick={back} aria-label="Previous page">←</button>
-        <span aria-live="polite">{cover ? 'Open book' : `${number(start + 1)}${single ? '' : ' – ' + number(start + 2)} / ${pages.length}`}</span>
+        <nav className="reader-dots" aria-label="Book chapters">
+          {stops.map(({ name, page }) => (
+            <button key={name} aria-label={name} title={name}
+              aria-current={chapter === name ? 'location' : undefined}
+              onClick={() => go(page)} />
+          ))}
+        </nav>
         <button disabled={last} onClick={advance} aria-label={cover ? 'Start reading' : 'Next page'}>→</button>
       </div>
     </dialog>, document.body)
