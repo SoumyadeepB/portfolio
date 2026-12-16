@@ -6,7 +6,7 @@
   left: 0;
   width: 100%;
   z-index: var(--z-nav);
-  transition: all 0.3s ease;
+  transition: background 0.3s ease;
   background: transparent;
 }
 
@@ -23,7 +23,7 @@
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.16em;
   color: var(--text-primary);
 }
 
@@ -34,7 +34,7 @@
   align-items: center;
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.1em;
   color: var(--text-muted);
   transition: color 0.2s ease;
 }
@@ -70,7 +70,7 @@
   content: "";
   position: absolute;
   left: 50%;
-  bottom: -0.5rem;
+  bottom: 0;
   width: 4px;
   height: 4px;
   border-radius: 999px;
@@ -88,12 +88,14 @@
 }
 
 .navbar-mobile-menu {
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
   border-top: 1px solid var(--border-card);
   background: var(--bg-overlay-solid);
   backdrop-filter: blur(12px);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 64rem) {
   .navbar-mobile-menu {
     display: none;
   }

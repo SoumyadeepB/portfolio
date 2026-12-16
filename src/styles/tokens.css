@@ -7,6 +7,10 @@
 
 :root,
 [data-theme="light"] {
+  --editorial: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(1rem, 3vw, 1.5rem);
+  --radius: 0.75rem;
   --z-nav: 50;
   --z-intro: 100;
   --z-skip: 110;
@@ -20,8 +24,8 @@
 
   --text-primary: #171411;
   --text-secondary: rgba(23, 20, 17, 0.78);
-  --text-muted: rgba(23, 20, 17, 0.58);
-  --text-faint: rgba(23, 20, 17, 0.48);
+  --text-muted: rgba(23, 20, 17, 0.71);
+  --text-faint: rgba(23, 20, 17, 0.67);
   --text-subtitle: rgba(23, 20, 17, 0.68);
   --text-body: rgba(23, 20, 17, 0.66);
 
@@ -67,8 +71,8 @@
 
   --text-primary: #e8e6e1;
   --text-secondary: rgba(232, 230, 225, 0.82);
-  --text-muted: rgba(232, 230, 225, 0.52);
-  --text-faint: rgba(232, 230, 225, 0.38);
+  --text-muted: rgba(232, 230, 225, 0.72);
+  --text-faint: rgba(232, 230, 225, 0.66);
   --text-subtitle: rgba(232, 230, 225, 0.68);
   --text-body: rgba(232, 230, 225, 0.6);
 

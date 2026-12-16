@@ -2,6 +2,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -23,7 +24,7 @@ body {
 
 .fade-in {
   opacity: 0;
-  transform: translateY(20px) scale(0.985);
+  transform: translateY(12px);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -58,22 +59,6 @@ body {
 
 .fade-in.visible .section-eyebrow::before {
   transform: scaleX(1);
-}
-
-/* 5 — Terminal cursor blink */
-.terminal-cursor {
-  display: inline-block;
-  width: 0.55rem;
-  height: 1.1em;
-  margin-left: 0.25rem;
-  background: #74c17c;
-  vertical-align: text-bottom;
-  animation: cursor-blink 1s step-end infinite;
-}
-
-@keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
 }
 
 /* 6 — Skill tag staggered cascade */

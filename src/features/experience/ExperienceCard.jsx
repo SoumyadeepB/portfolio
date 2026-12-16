@@ -9,7 +9,7 @@ export function ExperienceCard({ item, index }) {
         {!item.endDate && (
           <span className="card-badge"><span className="card-badge-dot" />Current</span>
         )}
-        <div className="flex items-start gap-5">
+        <div className="role-layout">
           <img src={assetUrl(item.logo)} alt={item.company} className="card-logo" loading="lazy" />
           <div className="min-w-0">
             <p className="card-meta-upper">{item.location}</p>
@@ -20,10 +20,10 @@ export function ExperienceCard({ item, index }) {
               <span className="card-date-sep">·</span>
               <span>{formatDuration(item.startDate, item.endDate ?? undefined)}</span>
             </div>
-            <ul className="card-highlights">
-              {item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-            </ul>
           </div>
+          <ul className="card-highlights">
+            {item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+          </ul>
         </div>
       </article>
     </Reveal>

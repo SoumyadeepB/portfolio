@@ -16,30 +16,6 @@
     border-top: 1px solid var(--border-primary);
   }
 
-  .terminal-detail-meta {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .terminal-shell-body {
-    grid-template-columns: 1fr;
-  }
-
-  .terminal-sidebar {
-    border-right: none;
-    border-bottom: 1px solid #273126;
-    max-height: 10rem;
-    overflow-y: auto;
-  }
-
-  [data-theme="dark"] .terminal-sidebar {
-    border-color: #1e3a1e;
-  }
-
-  .terminal-shell-body {
-    min-height: auto;
-  }
 }
 
 @media (max-width: 540px) {

@@ -41,15 +41,15 @@ export default function Navbar() {
 
   return (
     <nav className={cx('navbar', scrolled && 'navbar-scrolled')} aria-label="Primary navigation">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <div className="mx-auto flex max-w-[75rem] items-center justify-between px-4 py-3 sm:px-6">
         <a href="#hero" className="navbar-brand">{SITE.name}</a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-6 lg:flex">
           <NavigationLinks activeId={activeId} />
           <ThemeToggle />
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"

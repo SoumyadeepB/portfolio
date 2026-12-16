@@ -3,7 +3,7 @@
 .section-block {
   position: relative;
   z-index: 1;
-  padding: 6rem 1.5rem;
+  padding: clamp(4rem, 7vw, 7rem) var(--gutter);
 }
 
 .section-block-lined {
@@ -20,10 +20,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--text-muted);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -31,7 +32,7 @@
   content: "";
   width: 2rem;
   height: 1px;
-  background: var(--text-faint);
+  background: var(--accent);
 }
 
 .section-heading-row {
@@ -47,11 +48,12 @@
 }
 
 .section-title {
-  font-size: clamp(2.5rem, 5vw, 4.6rem);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  font-size: clamp(2.05rem, 4.05vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.051em;
   font-weight: 500;
   color: var(--text-primary);
+  max-width: 26ch;
   text-wrap: balance;
 }
 
@@ -152,9 +154,9 @@
   border-radius: 999px;
   border: 1px solid var(--border-button);
   color: var(--text-primary);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: .075em;
   text-transform: uppercase;
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }

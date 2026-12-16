@@ -1,16 +1,21 @@
-import { NEURAL_LAYERS, NEURAL_NODES } from './hero.data'
 import { useNeuralCoreMotion } from './useNeuralCoreMotion'
 
-function layerStyle(layer) {
-  return {
-    '--layer-index': layer,
-    '--layer-alpha': `${20 + layer * 6}%`,
-    '--layer-x': `${(layer - 3.5) * 0.22}rem`,
-    '--layer-y': `${(layer - 3.5) * -0.2}rem`,
-    '--layer-x-open': `${(layer - 3.5) * 0.34}rem`,
-    '--layer-y-open': `${(layer - 3.5) * -0.31}rem`,
+// Each strand follows the same trefoil, winding around its central axis.
+function strand(phase) {
+  const points = []
+  for (let i = 0; i <= 240; i++) {
+    const t = i * Math.PI / 120
+    const twist = phase + 5 * t
+    const radius = 119 + 49 * Math.cos(3 * t) + 26 * Math.cos(twist)
+    const x = radius * Math.cos(2 * t)
+    const y = radius * Math.sin(2 * t)
+    const z = 65 * Math.sin(3 * t) + 32 * Math.sin(twist)
+    points.push((220 + y).toFixed(1) + ',' + (234 - x * 0.9 + z * 0.44).toFixed(1))
   }
+  return 'M' + points.join(' ') + 'Z'
 }
+
+const strands = Array.from({ length: 46 }, (_, i) => strand(i * Math.PI / 23))
 
 export default function NeuralMonolith() {
   const rootRef = useNeuralCoreMotion()
@@ -22,32 +27,19 @@ export default function NeuralMonolith() {
       aria-label="Abstract neural inference core visualizing connected AI systems"
     >
       <div className="core-field" aria-hidden="true">
-        <div className="core-axis core-axis-x" />
-        <div className="core-axis core-axis-y" />
-        <div className="core-orbit core-orbit-one" />
-        <div className="core-orbit core-orbit-two" />
-
-        <div className="core-stack">
-          {NEURAL_LAYERS.map((layer) => (
-            <div className="core-layer" key={layer} style={layerStyle(layer)}>
-              <span className="core-layer-edge" />
-            </div>
-          ))}
-          <div className="core-spine" />
-          <div className="core-pulse" />
-        </div>
-
-        <svg className="core-connections" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M17 24 L62 34 L77 16 M28 43 L48 62 L82 56 M16 74 L48 62 L69 82 L88 88 M62 34 L48 62" />
+        <svg viewBox="0 0 440 440" fill="none" stroke="currentColor">
+          <g className="core-guides">
+            <circle cx="220" cy="220" r="203" strokeDasharray="1 5" strokeWidth="6" />
+            <circle cx="220" cy="220" r="190" />
+            <path d="M0 220H440M220 0V440" strokeDasharray="3 5" />
+          </g>
+          <g className="core-weave">
+            {strands.map((path, index) => (
+              <path key={index} d={path} opacity={0.32 + index / 95} />
+            ))}
+            <path className="core-trace" d={strands[0]} pathLength="100" />
+          </g>
         </svg>
-
-        {NEURAL_NODES.map(([x, y], index) => (
-          <span
-            className="core-node"
-            key={`${x}-${y}`}
-            style={{ left: `${x}%`, top: `${y}%`, '--node-delay': `${index * -0.31}s` }}
-          />
-        ))}
       </div>
 
       <div className="core-readout core-readout-top font-mono" aria-hidden="true">

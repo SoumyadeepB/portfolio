@@ -11,7 +11,7 @@ export default function SkillsSection() {
           title="Tooling, languages, and execution range."
           intro="Full-stack across ML systems, cloud infrastructure, and product delivery — from PyTorch and LangGraph to AWS and on-device optimization."
         />
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 skills-index">
           {SKILL_CATEGORIES.map((category, index) => (
             <SkillCard key={category.title} category={category} index={index} />
           ))}

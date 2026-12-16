@@ -7,7 +7,7 @@ function ProjectList({ activeIndex, onSelect }) {
       <div className="terminal-sidebar-header">
         <span className="terminal-prompt">$</span>
         <span>ls projects/</span>
-        <span className="terminal-cursor" aria-hidden="true" />
+
       </div>
       <ul className="terminal-file-list">
         {PROJECTS.map((project, index) => (
@@ -19,9 +19,12 @@ function ProjectList({ activeIndex, onSelect }) {
               aria-current={index === activeIndex ? 'true' : undefined}
             >
               <span className="terminal-file-arrow" aria-hidden="true">
-                {index === activeIndex ? '▸' : '\u00A0'}
+                {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="terminal-file-name">{project.file.split('/').pop()}</span>
+              <span>
+                <span className="project-name">{project.title}</span>
+                <span className="terminal-file-name">{project.file.split('/').pop()}</span>
+              </span>
             </button>
           </li>
         ))}
@@ -74,7 +77,6 @@ export default function ProjectTerminal() {
       aria-label="Interactive project browser. Use arrow keys to navigate."
     >
       <div className="terminal-topbar">
-        <div className="terminal-dots" aria-hidden="true"><span /><span /><span /></div>
         <span className="terminal-path">~/projects</span>
         <span className="terminal-hint">{browser.focused ? '↑↓ navigate' : 'click to focus'}</span>
       </div>

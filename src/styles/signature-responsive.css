@@ -7,10 +7,18 @@
   .hero-name { font-size: clamp(3.7rem, 7vw, 6.2rem); }
 }
 
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero-block .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 1.5rem; }
+  .hero-block .hero-name { font-size: 6.8vw; }
+  .hero-block .hero-name-serif { margin-left: 0; }
+  .hero-kicker-row { flex-wrap: wrap; }
+  .hero-socials { gap: 0.8rem; }
+}
+
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-copy { max-width: 46rem; }
-  .hero-side { width: min(100%, 36rem); margin: 1rem auto 0; }
+  .hero-side { width: min(100%, 29rem); margin: 0 auto; }
   .hero-name { font-size: clamp(4rem, 12vw, 7.2rem); }
   .hero-name-serif { margin-left: clamp(1rem, 11vw, 5rem); }
 }
@@ -29,7 +37,7 @@
 
   .hero-kicker-row { align-items: flex-start; }
   .hero-availability { max-width: 7rem; text-align: right; line-height: 1.5; }
-  .hero-name { margin-top: 2.5rem; font-size: clamp(3.45rem, 17.1vw, 5.5rem); }
+  .hero-name { margin-top: 2.5rem; font-size: clamp(2.7rem, 15.6vw, 5.5rem); }
   .hero-name-serif { margin-left: 0.4rem; }
   .hero-statement { margin-top: 2.5rem; }
   .hero-summary { font-size: 0.95rem; }
@@ -39,22 +47,18 @@
   .hero-social-link { font-size: 0.65rem; }
   .hero-social-link svg { width: 1rem; height: 1rem; }
 
-  .hero-side { padding-bottom: 2.4rem; }
-  .neural-monolith { border-radius: 1.5rem; }
-  .hero-portrait-chip { left: 0.75rem; width: min(15rem, 76%); }
-  .core-readout { left: 1rem; right: 1rem; font-size: 0.5rem; }
-  .core-readout-bottom span:last-child { display: none; }
-  .core-stack { width: 48%; height: 54%; }
-  .hero-details { margin-top: 4rem; }
+  .core-readout { font-size: 0.59rem; }
+  .hero-details { margin-top: 2rem; }
+
   .hero-baseline { align-items: flex-start; }
   .hero-baseline p { line-height: 1.5; }
   .project-signal { margin-bottom: 2.5rem; }
 
   .navbar-brand {
-    max-width: 10rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    max-width: 15em;
+    font-size: 0.67rem;
+    line-height: 1.45;
+    text-wrap: balance;
   }
 }
 
@@ -77,12 +81,7 @@
     transform: none;
   }
 
-  .core-field,
-  .core-stack {
-    transform: none;
-  }
-
-  .core-stack { transform: translate(-50%, -50%); }
+  .neural-monolith .core-field { transform: none; }
 
   ::view-transition-new(root) { animation: none; clip-path: none; }
 }
