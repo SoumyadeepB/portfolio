@@ -1,5 +1,6 @@
 import { PROJECTS } from './projects.data'
 import { useProjectBrowser } from './useProjectBrowser'
+import ProjectFigure from './ProjectFigure'
 
 function ProjectList({ activeIndex, onSelect }) {
   return (
@@ -35,27 +36,34 @@ function ProjectList({ activeIndex, onSelect }) {
 
 function ProjectDetail({ project }) {
   return (
-    <div className="terminal-detail" key={project.slug} aria-live="polite">
+    <div className="terminal-detail" aria-live="polite">
       <div className="terminal-command">
         <span className="terminal-prompt">$</span>
         <span className="terminal-typing">cat {project.file}</span>
       </div>
       <div className="terminal-detail-content">
-        <p className="terminal-label">{project.category}</p>
-        <h3 className="terminal-title">{project.title}</h3>
-        <p className="terminal-summary">{project.summary}</p>
-        <div className="terminal-detail-meta">
-          <div>
-            <p className="terminal-label">Stack</p>
-            <div className="terminal-tags">
-              {project.stack.map((item) => <span key={item}>{item}</span>)}
-            </div>
+        <div className="project-overview">
+          <div key={project.slug} className="project-heading">
+            <p className="terminal-label">{project.category}</p>
+            <h3 className="terminal-title">{project.title}</h3>
           </div>
-          <div>
-            <p className="terminal-label">Build Notes</p>
-            <ul className="terminal-log">
-              {project.log.map((line) => <li key={line}>{line}</li>)}
-            </ul>
+          <ProjectFigure slug={project.slug} />
+        </div>
+        <div key={project.slug} className="project-copy">
+          <p className="terminal-summary">{project.summary}</p>
+          <div className="terminal-detail-meta">
+            <div>
+              <p className="terminal-label">Stack</p>
+              <div className="terminal-tags">
+                {project.stack.map((item) => <span key={item}>{item}</span>)}
+              </div>
+            </div>
+            <div>
+              <p className="terminal-label">Build Notes</p>
+              <ul className="terminal-log">
+                {project.log.map((line) => <li key={line}>{line}</li>)}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

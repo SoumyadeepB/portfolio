@@ -51,12 +51,62 @@
   min-width: 0;
   padding: 1.5rem clamp(1.25rem, 4vw, 3.75rem) 2.5rem;
   background: linear-gradient(130deg, var(--accent-soft), transparent 65%), var(--bg-card);
-  animation: detail-fade-in 360ms var(--ease-out);
+  container-type: inline-size;
+}
+.project-heading, .project-copy {
+  animation: detail-fade-in 420ms var(--ease-out);
 }
 @keyframes detail-fade-in {
   from { opacity: 0; transform: translateY(6px); }
 }
-.terminal-detail-content { margin-top: 2.5rem; }
+.terminal-detail-content { margin-top: 1rem; }
+.project-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 45%;
+  align-items: center;
+  gap: 1rem;
+}
+.project-figure {
+  --hairline-plate: var(--bg-card);
+  --hairline-hi: var(--accent);
+  --hairline-edge: var(--text-secondary);
+  --hairline-mid: color-mix(in srgb, var(--accent) 55%, var(--bg-card));
+  --hairline-lo: var(--border-card-hover);
+  --hairline-stroke: 1.1;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5/4;
+  color: var(--accent);
+}
+.project-figure > div { position: absolute; inset: 0; }
+.figure-enter { animation: figure-arrive 540ms var(--ease-out) both; }
+.figure-exit { animation: figure-leave 240ms ease-out both; pointer-events: none; }
+@keyframes figure-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes figure-leave { to { opacity: 0; transform: translateY(-8px) scale(.96); } }
+.project-wave { width: 100%; touch-action: pan-y; }
+.project-wave line {
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: center;
+  transition: scale 360ms var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-wave line { animation: wave-pulse 3s ease-in-out infinite alternate; }
+}
+@keyframes wave-pulse {
+  from { transform: scaleY(.58); opacity: .45; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@container (max-width: 30rem) {
+  .terminal-command { min-height: 2lh; }
+  .project-overview { grid-template-columns: 1fr; gap: .5rem; }
+  .project-heading { min-height: 6.1rem; }
+  .project-figure { width: min(100%, 17rem); justify-self: center; }
+}
 .terminal-label {
   color: var(--accent);
   letter-spacing: .1em;
@@ -64,7 +114,7 @@
 }
 .terminal-title {
   margin-top: .6rem;
-  font: 400 clamp(2rem, 3.5vw, 3.45rem)/1.04 var(--editorial);
+  font: 400 clamp(2rem, 7cqi, 3.15rem)/1.04 var(--editorial);
   letter-spacing: -.045em;
   text-wrap: balance;
 }

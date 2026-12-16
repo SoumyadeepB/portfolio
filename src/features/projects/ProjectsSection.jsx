@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { SectionHeader } from '@/shared/ui/SectionHeader'
 import { useInView } from '@/shared/hooks/useInView'
 import ProjectTerminal from './ProjectTerminal'
@@ -10,6 +11,12 @@ const motion = ['original', 'scrub', 'glide'].includes(preview) ? preview : 'lay
 export default function ProjectsSection() {
   const [sectionRef, entered] = useInView({ threshold: 0, once: false })
   const [stageRef, stageVisible] = useInView({ threshold: 0, once: false })
+  // The browser can resolve the fragment before this lazy section mounts.
+  useEffect(() => {
+    if (window.location.hash === '#projects' && window.scrollY === 0) {
+      sectionRef.current?.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [sectionRef])
   return (
     <section ref={sectionRef} id="projects" className="section-block" data-motion={motion} data-entered={entered}>
       <div className="section-wrap">
