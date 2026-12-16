@@ -1,0 +1,71 @@
+.skills-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+.skill-hub {
+  position: sticky;
+  top: 18vh;
+  margin-inline: auto;
+  width: min(100%, 25rem);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+.hub-map {
+  position: relative;
+  background: radial-gradient(ellipse, var(--accent-soft), transparent 70%);
+}
+.hub-map svg { display: block; width: 100%; }
+.hub-map button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: max(16%, 44px);
+  height: max(16%, 44px);
+  cursor: pointer;
+  border-radius: 50%;
+}
+.hub-face { fill: var(--bg-card); transition: fill 360ms ease; }
+.hub-route { stroke-dasharray: .035 .045; opacity: .45; }
+.hub-tile { transition: transform 540ms var(--ease-out), color 300ms; }
+.hub-on { color: var(--accent); }
+.hub-on .hub-face { fill: color-mix(in srgb, var(--accent) 14%, var(--bg-card)); }
+.hub-on .hub-tile { transform: translateY(-9px); }
+.hub-on .hub-route {
+  opacity: 1;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  animation: hub-connect 580ms var(--ease-out);
+}
+@keyframes hub-connect { from { stroke-dashoffset: 1; } }
+.skill-hub figcaption {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: .75rem;
+  min-height: 5rem;
+}
+.skill-hub strong {
+  display: block;
+  font: 400 1.5rem/1.2 var(--editorial);
+  color: var(--text-primary);
+  letter-spacing: -.035em;
+}
+.skill-hub figcaption span {
+  display: block;
+  margin-top: .55rem;
+  animation: hub-caption 350ms var(--ease-out);
+}
+@keyframes hub-caption { from { opacity: 0; transform: translateY(4px); } }
+.skills-layout .skills-index { column-gap: 1.5rem; }
+.skill-cat-title button { cursor: pointer; text-align: left; transition: color 300ms; }
+.skill-number { margin-right: .7rem; font: 400 .75rem var(--font-mono); color: var(--text-muted); }
+.skills-index [data-active="true"] :is(button, .skill-number) { color: var(--accent); }
+#skills [data-active="true"] .card-surface { border-color: var(--accent); }
+@media (max-width: 1050px) {
+  .skills-layout { grid-template-columns: minmax(17rem, 2fr) minmax(0, 3fr); }
+  .skills-layout .skills-index { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 740px) {
+  .skills-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .skill-hub { position: static; max-width: 21rem; }
+}
