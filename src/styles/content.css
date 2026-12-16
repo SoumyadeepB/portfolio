@@ -137,6 +137,17 @@
   gap: 1.5rem;
 }
 .role-layout .card-highlights { margin: 0; }
+.role-highlights summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: .75rem;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 500;
+}
+.role-highlights summary:hover { text-decoration: underline; }
+.role-highlights details[open] summary span:first-child,
+.role-highlights details:not([open]) summary span:last-child { display: none; }
 .card-badge { left: 5.5rem; top: auto; right: auto; margin-top: -1.55rem; color: var(--accent); }
 .card-date-row { gap: .25rem .6rem; }
 .card-logo { border-radius: var(--radius); }
@@ -145,7 +156,7 @@
 .skills-index > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 960px) {
   .role-layout { grid-template-columns: 4rem 1fr; gap: 1rem; }
-  .role-layout .card-highlights { grid-column: 1 / -1; }
+  .role-highlights { grid-column: 1 / -1; }
   .card-badge { left: 5rem; }
   .card-badge + .role-layout .card-highlights { gap: 1rem; }
 }

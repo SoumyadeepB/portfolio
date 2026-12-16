@@ -8,10 +8,10 @@ export const EXPERIENCE = Object.freeze([
     logo: 'knowlix.png',
     highlights: [
       'Built the core Generative AI & RAG platform, contributing ~90% of the initial production codebase across ML systems, backend, and frontend.',
-      'Worked directly with the CEO and CTO, both experienced startup founders with extensive Silicon Valley backgrounds.',
-      'Participated in client discovery calls with SME companies in Germany and the US to evaluate AI integration opportunities within ERP workflows.',
       'Developed agentic AI workflows integrated with ERP systems to automate CRM, quotation, invoicing, and support operations.',
       'Designed and deployed ML models for on-device inference across iOS and macOS, optimizing with quantization, pruning, and Apache TVM.',
+      'Worked directly with the CEO and CTO, both experienced startup founders with extensive Silicon Valley backgrounds.',
+      'Participated in client discovery calls with SME companies in Germany and the US to evaluate AI integration opportunities within ERP workflows.',
       'Architected secure and scalable AI infrastructure on AWS, collaborating with AWS engineers for privacy-compliant deployments.',
       'Developed federated learning proof-of-concepts for privacy-preserving on-device ML, contributing to securing German R&D funding.',
       "Supported the company's strategic pivot from B2C to B2B, developing solution PoCs and technical decks for VC fundraising.",

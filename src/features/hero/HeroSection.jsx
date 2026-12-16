@@ -23,6 +23,9 @@ function SocialLinks() {
           </a>
         )
       })}
+      <a className="hero-social-link" href="?resume" target="_blank" rel="noopener noreferrer">
+        Résumé <ArrowRightIcon className="h-4 w-4 -rotate-45" />
+      </a>
     </div>
   )
 }
@@ -47,9 +50,9 @@ export default function HeroSection() {
 
             <p className="hero-statement">I build AI systems that survive the real world.</p>
             <p className="hero-summary">
-              Five-plus years turning complex business challenges into
-              production-ready intelligence — from retrieval pipelines and
-              agentic workflows to on-device ML and privacy-preserving deployments.
+              I’m a founding AI engineer in Munich. At Knowlix, I wrote about
+              90% of the initial codebase for our generative AI platform,
+              from retrieval pipelines to the user interface.
             </p>
 
             <div className="hero-actions">
