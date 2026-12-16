@@ -11,14 +11,14 @@ export function EducationTimeline({ items }) {
         return (
           <Reveal
             key={item.institution}
-            className="relative mb-12 flex items-start md:mb-16"
+            className="relative mb-6 flex items-start last:mb-0 lg:mb-16"
             delay={index * 100}
             threshold={0.1}
           >
             <div className="timeline-dot" />
             <div className={cx(
-              'ml-14 md:ml-0 md:w-[calc(50%-2rem)]',
-              left ? 'md:mr-auto md:pr-4' : 'md:ml-auto md:pl-4',
+              'w-full ml-14 lg:ml-0 lg:w-[calc(50%-2rem)]',
+              left ? 'lg:mr-auto lg:pr-4' : 'lg:ml-auto lg:pl-4',
             )}>
               <article className="card-surface p-5">
                 <div className="flex items-start gap-4">

@@ -11,7 +11,7 @@ export function AchievementCard({ item, index }) {
   return (
     <Reveal delay={index * 120} threshold={0.1}>
       <Wrapper {...linkProps} className="group block h-full overflow-hidden card-surface !p-0">
-        {item.image && (
+        {item.image ? (
           <div className="achievement-img-wrap">
             <img
               src={assetUrl(item.image)}
@@ -20,10 +20,12 @@ export function AchievementCard({ item, index }) {
               loading="lazy"
             />
           </div>
+        ) : (
+          <div className="achievement-img-wrap achievement-year">{item.year}</div>
         )}
         <div className="p-5">
           <h3 className="achievement-title">{item.title}</h3>
-          <span className="card-meta-upper">{item.year}</span>
+          {item.image && <span className="card-meta-upper">{item.year}</span>}
           <p className="achievement-desc">{item.description}</p>
           {item.url && (
             <span className="achievement-link">View details<ArrowRightIcon className="h-3 w-3" /></span>

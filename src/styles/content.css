@@ -147,13 +147,14 @@
   .role-layout { grid-template-columns: 4rem 1fr; gap: 1rem; }
   .role-layout .card-highlights { grid-column: 1 / -1; }
   .card-badge { left: 5rem; }
-  #education .card-surface > div { flex-direction: column; }
+  .card-badge + .role-layout .card-highlights { gap: 1rem; }
 }
 @media (max-width: 700px) {
   .skills-index { grid-template-columns: 1fr; gap: 0; }
   #education .timeline-line, #education .timeline-dot { left: .4rem; }
   #education .ml-14 { margin-left: 1.75rem; }
   #education .card-surface { padding: 1rem; }
+  #education .card-surface > div { flex-direction: column; }
   .card-meta-upper { letter-spacing: .09em; }
 }
 
@@ -211,7 +212,7 @@
   background: var(--timeline-line-bg);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 64rem) {
   .timeline-line {
     left: 50%;
   }
@@ -230,7 +231,7 @@
   box-shadow: 0 0 0 4px var(--timeline-dot-ring);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 64rem) {
   .timeline-dot {
     left: 50%;
   }
@@ -243,6 +244,18 @@
   overflow: hidden;
   border-bottom: 1px solid var(--achievement-img-border);
   background: var(--achievement-img-bg);
+}
+
+.achievement-year {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font: italic 400 clamp(3.75rem, 7.5vw, 6.75rem)/1 var(--editorial);
+  letter-spacing: -.065em;
+  background:
+    radial-gradient(circle, transparent 36%, var(--border-primary) 36.3%, transparent 36.8%),
+    repeating-radial-gradient(ellipse at 50% 125%, var(--core-line) 0 1px, transparent 1px 8px) bottom / 100% 23% no-repeat,
+    var(--accent-soft);
 }
 
 .achievement-title {
