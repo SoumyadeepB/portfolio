@@ -9,11 +9,16 @@ export default function SkillHub({ active, onSelect }) {
       <div className="skill-riffle">
         {SKILL_CATEGORIES.map((item, i) => {
           const distance = i - active
-          const angle = (i - 3) * 18 + Math.sign(distance) * 6
+          const offset = i - (SKILL_CATEGORIES.length - 1) / 2
+          const angle = offset * 18 + Math.sign(distance) * 6
           return (
             <button key={item.title} type="button" aria-label={item.title}
               aria-pressed={active === i}
-              style={{ '--angle': angle + 'deg', zIndex: SKILL_CATEGORIES.length - Math.abs(distance) }}
+              style={{
+                '--angle': angle + 'deg',
+                '--fold': offset * -15 + 'deg',
+                zIndex: SKILL_CATEGORIES.length - Math.abs(distance),
+              }}
               onPointerEnter={event => {
                 if (event.pointerType === 'mouse') onSelect(i)
               }}

@@ -40,6 +40,22 @@
 }
 .skill-riffle button span { position: absolute; inset: 5% 0 auto; font-size: .8rem; }
 .skill-riffle svg { width: 90%; margin: auto; }
+/* Scroll controls the spread; transform stays free for card selection. */
+@keyframes fan-skills {
+  from { rotate: var(--fold); }
+  to { rotate: 0deg; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .skill-riffle { view-timeline-name: --skill-deck; }
+    .skill-riffle button {
+      animation: fan-skills auto cubic-bezier(.35, 0, .55, 1) both;
+      animation-timeline: --skill-deck;
+      animation-range: entry 5% entry 95%;
+    }
+    .skill-riffle:has(:focus-visible) button { animation: none; }
+  }
+}
 .skill-riffle::after {
   content: "";
   position: absolute;
