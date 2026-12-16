@@ -1,0 +1,58 @@
+.drawing {
+  width: 100%;
+  display: block;
+  touch-action: pan-y;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  fill: var(--bg-card);
+  stroke-linecap: round;
+}
+.match { fill: var(--accent); fill-opacity: .34; }
+.scanner {
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
+  transition: transform 440ms var(--ease-out);
+}
+.drawing:not(.tracking) { --dx: 0px; --dy: 0px; }
+.cable { fill: currentColor; color: var(--hairline-mid); transition: color 360ms; }
+.cable path {
+  fill: none;
+  d: var(--rest);
+  transition: d 650ms var(--ease-out);
+}
+.plug { transition: transform 650ms var(--ease-out); }
+.patched { color: var(--accent); }
+.patched path { d: var(--connected); }
+.patched .plug { transform: translateX(var(--shift)); }
+@media (prefers-reduced-motion: no-preference) {
+  .frequency {
+    transform-origin: 0 252px;
+    animation: harmonic 1.45s ease-in-out infinite alternate;
+  }
+  .drawing .scanner { animation: search-document 7s ease-in-out infinite; transition: transform 440ms var(--ease-out), --travel 480ms ease; }
+  .spectrum .scanner { animation-name: scan-spectrum; }
+  .patch-panel:not(:hover) .cable { animation: patch-light 10s ease-in-out infinite; }
+}
+@keyframes harmonic {
+  from { transform: scaleY(.42); opacity: .55; }
+  to { transform: scaleY(1.08); opacity: 1; }
+}
+@property --travel {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+.tracking .scanner { --travel: 0; }
+@keyframes search-document {
+  0%, 100% { translate: 0 0; }
+  28% { translate: calc(-46px * var(--travel)) calc(-38px * var(--travel)); }
+  62% { translate: calc(38px * var(--travel)) calc(10px * var(--travel)); }
+  81% { translate: calc(-22px * var(--travel)) calc(43px * var(--travel)); }
+}
+@keyframes scan-spectrum {
+  0%, 100% { translate: calc(-136px * var(--travel)) 0; }
+  50% { translate: calc(136px * var(--travel)) 0; }
+}
+@keyframes patch-light {
+  0%, 24%, 100% { color: var(--hairline-mid); }
+  12% { color: var(--accent); }
+}

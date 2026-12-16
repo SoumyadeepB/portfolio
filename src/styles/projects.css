@@ -86,21 +86,6 @@
   to { opacity: 1; transform: none; }
 }
 @keyframes figure-leave { to { opacity: 0; transform: translateY(-8px) scale(.96); } }
-.project-wave { width: 100%; touch-action: pan-y; }
-.project-wave line {
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  transform-origin: center;
-  transition: scale 360ms var(--ease-out);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .project-wave line { animation: wave-pulse 3s ease-in-out infinite alternate; }
-}
-@keyframes wave-pulse {
-  from { transform: scaleY(.58); opacity: .45; }
-  to { transform: scaleY(1); opacity: 1; }
-}
 @container (max-width: 30rem) {
   .terminal-command { min-height: 2lh; }
   .project-overview { grid-template-columns: 1fr; gap: .5rem; }
