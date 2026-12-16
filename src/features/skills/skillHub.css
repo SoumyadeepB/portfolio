@@ -12,32 +12,51 @@
   color: var(--text-muted);
   font-family: var(--font-mono);
 }
-.hub-map {
+.skill-riffle {
   position: relative;
-  background: radial-gradient(ellipse, var(--accent-soft), transparent 70%);
+  width: 100%;
+  aspect-ratio: 400 / 275;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 65%, var(--accent-soft), transparent 65%);
 }
-.hub-map svg { display: block; width: 100%; }
-.hub-map button {
+.skill-riffle button {
   position: absolute;
-  transform: translate(-50%, -50%);
-  width: max(16%, 44px);
-  height: max(16%, 44px);
+  width: 21%;
+  height: 76%;
+  bottom: 6%;
+  left: 39.5%;
+  border: 1px solid currentColor;
+  border-radius: .55rem;
+  background: var(--bg-card);
+  transform-origin: 50% 89%;
+  transform: rotate(var(--angle));
+  transition: transform .38s var(--ease-out), color .22s, background-color .22s;
   cursor: pointer;
+}
+.skill-riffle button[aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-card));
+  transform: rotate(var(--angle)) translateY(-11%);
+}
+.skill-riffle button span { position: absolute; inset: 5% 0 auto; font-size: .8rem; }
+.skill-riffle svg { width: 90%; margin: auto; }
+.skill-riffle::after {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  left: 48%;
+  bottom: 11.45%;
+  width: 4%;
+  aspect-ratio: 1;
+  border: 1px solid var(--accent);
   border-radius: 50%;
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 5px var(--accent);
+  pointer-events: none;
 }
-.hub-face { fill: var(--bg-card); transition: fill 360ms ease; }
-.hub-route { stroke-dasharray: .035 .045; opacity: .45; }
-.hub-tile { transition: transform 540ms var(--ease-out), color 300ms; }
-.hub-on { color: var(--accent); }
-.hub-on .hub-face { fill: color-mix(in srgb, var(--accent) 14%, var(--bg-card)); }
-.hub-on .hub-tile { transform: translateY(-9px); }
-.hub-on .hub-route {
-  opacity: 1;
-  stroke-width: 2;
-  stroke-dasharray: 1;
-  animation: hub-connect 580ms var(--ease-out);
+@media (prefers-reduced-motion: reduce) {
+  .skill-riffle button { transition: none; }
 }
-@keyframes hub-connect { from { stroke-dashoffset: 1; } }
 .skill-hub figcaption {
   margin-top: 1rem;
   text-align: center;

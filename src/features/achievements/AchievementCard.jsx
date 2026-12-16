@@ -2,14 +2,16 @@ import { assetUrl } from '@/lib/assets'
 import { Reveal } from '@/shared/ui/Reveal'
 import { ArrowRightIcon } from '@/shared/ui/icons'
 
-export function AchievementCard({ item, index }) {
+export function AchievementCard({ item, index, active, onSelect }) {
   const Wrapper = item.url ? 'a' : 'article'
   const linkProps = item.url
     ? { href: item.url, target: '_blank', rel: 'noopener noreferrer' }
     : {}
 
   return (
-    <Reveal delay={index * 120} threshold={0.1}>
+    <Reveal delay={index * 120} threshold={0.1} data-selected={active}
+      onPointerEnter={event => { if (event.pointerType === 'mouse') onSelect(index) }}
+      onPointerDown={() => onSelect(index)} onFocus={() => onSelect(index)}>
       <Wrapper {...linkProps} className="group block h-full overflow-hidden card-surface !p-0">
         {item.image ? (
           <div className="achievement-img-wrap">

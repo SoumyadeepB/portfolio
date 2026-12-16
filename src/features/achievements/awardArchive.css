@@ -1,0 +1,20 @@
+.awards-heading { display: grid; grid-template-columns: 1fr 15.5rem; align-items: center; gap: 3rem; }
+.awards-heading .section-heading-row { grid-template-columns: 1fr; }
+.awards-heading .section-intro { max-width: 65ch; }
+.award-archive {
+  position: relative;
+  width: 15.5rem;
+  color: var(--accent);
+  font: .8rem var(--font-mono);
+  justify-self: center;
+}
+.award-archive button { position: absolute; left: 3%; width: 64%; height: 22%; cursor: pointer; }
+.archive-tray { transition: transform .38s var(--ease-out); }
+.archive-tray[data-open="true"] { transform: translate(-36px, 16px); }
+#achievements [data-selected="true"] .card-surface { border-color: var(--accent); }
+@media (max-width: 740px) {
+  .awards-heading { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-tray { transition: none; }
+}

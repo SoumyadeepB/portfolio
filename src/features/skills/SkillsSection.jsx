@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useSectionAnchor } from '@/shared/hooks/useSectionAnchor'
 import SkillHub from './SkillHub'
 import './skillHub.css'
 import { SectionHeader } from '@/shared/ui/SectionHeader'
@@ -8,11 +9,7 @@ import { SKILL_CATEGORIES } from './skills.data'
 export default function SkillsSection() {
   const [active, setActive] = useState(2)
 
-  useEffect(() => {
-    if (window.location.hash === '#skills' && window.scrollY === 0) {
-      document.getElementById('skills')?.scrollIntoView({ behavior: 'instant' })
-    }
-  }, [])
+  useSectionAnchor('skills')
 
   return (
     <section id="skills" className="section-block section-block-lined">
