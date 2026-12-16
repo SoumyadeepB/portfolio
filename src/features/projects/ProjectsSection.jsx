@@ -1,9 +1,17 @@
 import { SectionHeader } from '@/shared/ui/SectionHeader'
+import { useInView } from '@/shared/hooks/useInView'
 import ProjectTerminal from './ProjectTerminal'
+import './projectMotion.css'
+
+// Keep the earlier transitions available for side-by-side review.
+const preview = new URLSearchParams(window.location.search).get('motion')
+const motion = ['original', 'scrub', 'glide'].includes(preview) ? preview : 'layered'
 
 export default function ProjectsSection() {
+  const [sectionRef, entered] = useInView({ threshold: 0, once: false })
+  const [stageRef, stageVisible] = useInView({ threshold: 0, once: false })
   return (
-    <section id="projects" className="section-block">
+    <section ref={sectionRef} id="projects" className="section-block" data-motion={motion} data-entered={entered}>
       <div className="section-wrap">
         <div className="project-signal" aria-hidden="true">
           <span>01</span><i /><span>SELECTED SYSTEMS</span>
@@ -14,7 +22,9 @@ export default function ProjectsSection() {
           intro="End-to-end systems spanning retrieval pipelines, agentic automation, on-device inference, and privacy-preserving ML — built for real business impact."
           introClassName="section-intro-tight"
         />
-        <div className="mt-10"><ProjectTerminal /></div>
+        <div ref={stageRef} className="project-stage mt-10" data-visible={stageVisible}>
+          <ProjectTerminal />
+        </div>
       </div>
     </section>
   )
