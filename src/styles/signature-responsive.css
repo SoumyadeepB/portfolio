@@ -32,10 +32,8 @@
 }
 
 @media (max-width: 640px) {
-  .greeting-index,
   .greeting-footer { font-size: 0.55rem; }
   .greeting-footer span:last-child { display: none; }
-  .greeting-word { font-size: clamp(3.3rem, 18vw, 6.5rem); }
 
   .hero-block {
     min-height: auto;

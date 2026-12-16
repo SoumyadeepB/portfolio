@@ -17,6 +17,8 @@ export function useGreetingSequence(onComplete) {
       readStorage(window.sessionStorage, INTRO_STORAGE_KEY) === 'true',
   )
 
+  const timing = returningRef.current ? INTRO_TIMING.returning : INTRO_TIMING.firstVisit
+
   const finish = useCallback(() => {
     if (completedRef.current) return
     completedRef.current = true
@@ -32,20 +34,20 @@ export function useGreetingSequence(onComplete) {
       return () => window.clearTimeout(timer)
     }
 
-    const timing = returningRef.current ? INTRO_TIMING.returning : INTRO_TIMING.firstVisit
+    const firstTurn = timing.coverHold + timing.opening + timing.startDelay
     const timers = GREETINGS.slice(1).map((_, greetingIndex) =>
       window.setTimeout(
         () => setIndex(greetingIndex + 1),
-        timing.startDelay + greetingIndex * timing.stepDuration,
+        firstTurn + greetingIndex * timing.stepDuration,
       ),
     )
-    const finishTimer = window.setTimeout(finish, timing.finishAt)
+    const finishTimer = window.setTimeout(finish, firstTurn + (GREETINGS.length - 1) * timing.stepDuration)
 
     return () => {
       timers.forEach(window.clearTimeout)
       window.clearTimeout(finishTimer)
     }
-  }, [finish])
+  }, [finish, timing])
 
   useEffect(() => {
     const skip = (event) => {
@@ -66,9 +68,8 @@ export function useGreetingSequence(onComplete) {
 
   return {
     finish,
-    greeting: GREETINGS[index],
+    timing,
     index,
     phase,
-    total: GREETINGS.length,
   }
 }

@@ -1,0 +1,141 @@
+.greeting-intro {
+  background-image: radial-gradient(ellipse at 40% 32%, var(--bg-primary), transparent 68%),
+    linear-gradient(122deg, var(--accent-soft), transparent 40%, var(--accent-soft));
+}
+.book-stage {
+  width: min(85vw, 100svh, 51rem);
+  aspect-ratio: 5 / 3;
+  perspective: 3200px;
+  container-type: inline-size;
+}
+.greeting-footer { justify-content: center; }
+.greeting-book {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(14deg) rotateZ(-4deg);
+  animation: hover-book 5s ease-in-out infinite alternate,
+    center-spread var(--open) ease-in-out var(--hold) both;
+}
+@keyframes center-spread {
+  from { translate: -25% 2%; scale: 1.18; }
+  to { translate: 0; scale: 1; }
+}
+@keyframes hover-book {
+  to { transform: translateY(-2.5%) rotateX(6deg) rotateZ(1deg); }
+}
+.greeting-book::before, .book-cover::before {
+  content: "";
+  position: absolute;
+  inset: -1% -1.2% -3.5% 49.8%;
+  background: #20463b;
+  border-radius: 1.5cqw;
+  box-shadow: 0 .55cqw #10342b, 0 3cqw 4cqw #17291938, 0 6cqw 9cqw #14251928;
+  transform: translateZ(-3px);
+}
+.book-cover {
+  position: absolute;
+  inset: 0 0 0 50%;
+  transform-origin: left;
+  transform-style: preserve-3d;
+  animation: open-cover var(--open) cubic-bezier(.4,0,.25,1) var(--hold) both;
+}
+@keyframes open-cover {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+.book-cover::before {
+  inset: -1% -2.4% -3.5% 0;
+  transform: rotateY(180deg) translateZ(-3px);
+  backface-visibility: hidden;
+}
+.book-cover .forest {
+  width: 100%;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+.book-title {
+  position: absolute;
+  inset: -1% -1% 0 -1%;
+  backface-visibility: hidden;
+  transform: translateZ(1px);
+  border-radius: .7cqw 1cqw 1cqw .7cqw;
+  background: linear-gradient(90deg, #102e27, #31584a 4%, #14382e 6%, transparent 8%),
+    repeating-linear-gradient(35deg, #ffffff05 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, #275947, #102e27);
+  color: #f1d59c;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  font: 400 5.6cqw/1.07 var(--editorial);
+  letter-spacing: -.045em;
+  padding: 0 4% 0 9%;
+  box-shadow: 0 .35cqw .5cqw #15221950;
+}
+.book-title::before {
+  content: "";
+  position: absolute;
+  inset: 5% 6% 5% 11%;
+  border: 1px solid #e6cb8f90;
+  outline: 1px solid #e6cb8f50;
+  outline-offset: .55cqw;
+}
+.book-title svg { width: 15cqw; margin-bottom: 3cqw; }
+.book-title span { font-size: 2.6cqw; margin-top: 5cqw; }
+.folio, .turning-leaf {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  right: 0;
+}
+.folio {
+  background: #faf2de;
+  overflow: hidden;
+  border-radius: 0 1cqw 1cqw 0;
+  box-shadow: 0 .28cqw #c5b99f, 0 .6cqw #eee4cb, 0 .8cqw #bcaf94, 0 1.1cqw #eee4cb;
+}
+.forest { left: 0; border-radius: 1cqw 0 0 1cqw; }
+.folio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#45362240,transparent 5%,#ffffff40 14%,transparent 45%,#70451a0a 96%,#714a231c);
+}
+.forest::after { transform: scaleX(-1); }
+.greeting-page {
+  display: grid;
+  place-items: center;
+  color: #193d33;
+  font: 400 10cqw/1.2 var(--editorial);
+  letter-spacing: -.055em;
+}
+.greeting-page small, .greeting-page span {
+  position: absolute;
+  font: 500 max(9px, 1.45cqw) var(--font-mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.greeting-page small { bottom: 6%; }
+.greeting-page span { bottom: 25%; color: #957137; font-size: 2.5cqw; }
+.turning-leaf {
+  transform-origin: left;
+  transform-style: preserve-3d;
+  animation: turn-page var(--turn) cubic-bezier(.42,0,.35,1) forwards;
+}
+.turning-leaf .folio {
+  width: 100%;
+  box-shadow: none;
+  backface-visibility: hidden;
+}
+.turning-leaf .forest { transform: rotateY(180deg); }
+@keyframes turn-page {
+  from { transform: rotateY(0); }
+  50% { transform: rotateY(-90deg) skewY(-3deg); }
+  to { transform: rotateY(-180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .greeting-book { animation: none; transform: none; translate: -25% 0; }
+  .book-cover { animation: none; }
+  .turning-leaf { display: none; }
+}
