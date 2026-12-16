@@ -19,7 +19,7 @@ function DeferredSection({ id, children }) {
 }
 
 export default function App() {
-  const [introComplete, setIntroComplete] = useState(false)
+  const [introComplete, setIntroComplete] = useState(() => new URLSearchParams(location.search).has('book'))
   const completeIntro = useCallback(() => setIntroComplete(true), [])
 
   return (

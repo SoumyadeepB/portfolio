@@ -137,3 +137,23 @@
   border-color: var(--border-button-hover);
   background: var(--bg-hover);
 }
+
+.book-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: .9rem;
+  border: 1px solid var(--accent);
+  border-radius: 2rem;
+  color: var(--accent);
+  font-size: .8rem;
+  white-space: nowrap;
+}
+.book-launch:hover { background: var(--accent-soft); }
+@media (max-width: 1140px) and (min-width: 1024px), (max-width: 560px) {
+  .book-launch { padding: 0; }
+  .book-launch span { display: none; }
+}
