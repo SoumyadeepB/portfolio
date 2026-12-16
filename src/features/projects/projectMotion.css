@@ -7,24 +7,6 @@
     box-shadow: 0 -1px var(--border-primary), 0 -2rem 4rem -2rem rgb(0 0 0 / 12%);
   }
 
-  /* The shared header reveal triggers each later rule, even on older browsers. */
-  #projects[data-motion="layered"] ~ .section-block .section-wrap > .fade-in:first-child {
-    position: relative;
-  }
-  #projects[data-motion="layered"] ~ .section-block .section-wrap > .fade-in:first-child::before {
-    content: "";
-    position: absolute;
-    inset: -1.5rem 0 auto;
-    height: 1px;
-    background: linear-gradient(90deg, var(--accent), var(--border-primary) 45%);
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform 1.1s var(--ease-out);
-  }
-  #projects[data-motion="layered"] ~ .section-block .section-wrap > .fade-in.visible:first-child::before {
-    transform: scaleX(1);
-  }
-
   #projects:not([data-motion="original"]) {
     --rise: clamp(24px, 5vh, 54px);
     --settle: cubic-bezier(.16, 1, .3, 1);
