@@ -112,7 +112,8 @@ export default function BookReader({ onClose }) {
   }
 
   return createPortal(
-    <dialog ref={dialog} className="reader" aria-label="Portfolio book" onCancel={onClose} onKeyDown={keydown}>
+    <dialog ref={dialog} className="reader" data-light={cover ? 'cover' : pages[position].light}
+      aria-label="Portfolio book" onCancel={onClose} onKeyDown={keydown}>
       <div className="reader-bar">
         <select aria-label="Jump to chapter" value={chapter}
           onChange={e => go(stops[e.target.selectedIndex].page)}>

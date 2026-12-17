@@ -8,23 +8,30 @@ const columns = 56
 const rows = 24
 const vertexShader = `
   varying vec2 coord;
-  varying float shade;
+  varying vec3 surface;
   void main() {
     coord = uv;
-    shade = 0.78 + 0.22 * abs(normal.z) - normal.x * 0.09;
+    surface = normal;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
   }
 `
 const fragmentShader = `
   varying vec2 coord;
-  varying float shade;
+  varying vec3 surface;
   uniform sampler2D recto;
   uniform sampler2D verso;
   void main() {
     vec4 paper = gl_FrontFacing ? texture2D(recto, coord)
       : texture2D(verso, vec2(1. - coord.x, coord.y));
+    vec3 n = normalize(gl_FrontFacing ? surface : -surface);
+    vec3 light = normalize(vec3(-.62, .38, 1.));
+    float diffuse = max(0., dot(n, light));
+    // Normalize against the flat page so the lighting settles back to the DOM.
+    float shade = 1. + .34 * (diffuse - light.z);
+    float sheen = pow(max(0., dot(n, normalize(light + vec3(0.,0.,1.)))), 18.) * abs(n.x);
     float rim = smoothstep(.996, .999, coord.x);
-    gl_FragColor = vec4(mix(paper.rgb * shade, vec3(.88,.82,.69), rim * .65), paper.a);
+    vec3 lit = paper.rgb * shade + vec3(1.,.92,.74) * sheen * .19;
+    gl_FragColor = vec4(mix(lit, vec3(.88,.82,.69), rim * .65), paper.a);
   }
 `
 
@@ -33,6 +40,7 @@ const fragmentShader = `
 function bend(geometry, t, aspect) {
   const { position } = geometry.attributes
   const lift = Math.sin(Math.PI * t)
+  let edge
   for (let j = 0; j <= rows; j++) {
     const v = j / rows
     let x = 0
@@ -46,12 +54,16 @@ function bend(geometry, t, aspect) {
       x += Math.cos(angle) / columns
       z += Math.sin(angle) / columns
     }
+    if (j === rows / 2) edge = { x, z }
   }
   position.needsUpdate = true
   geometry.computeVertexNormals()
+  return edge
 }
 
-function capture(page) {
+async function capture(page) {
+  // A newly mounted award image needs its intrinsic size before cloning.
+  await Promise.all(Array.from(page.querySelectorAll('img'), image => image.decode()))
   return toCanvas(page, {
     pixelRatio: Math.min(devicePixelRatio, 1.5),
     skipFonts: true,
@@ -74,6 +86,8 @@ export function createPaper() {
   mesh.frustumCulled = false
   scene.add(mesh)
   canvas.className = 'paper-canvas'
+  const shadow = document.createElement('div')
+  shadow.className = 'paper-shadow'
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
   renderer.compile(scene, camera)
 
@@ -86,6 +100,7 @@ export function createPaper() {
       const fallback = () => {
         if (!cancelled) {
           canvas.remove()
+          shadow.remove()
           delete leaf.dataset.paper
         }
       }
@@ -115,12 +130,16 @@ export function createPaper() {
         renderer.setSize(width, Math.round(height * 1.1), false)
         const draw = progress => {
           const t = forward ? progress : 1 - progress
-          bend(geometry, single ? t * .63 : t, aspect)
+          const edge = bend(geometry, single ? t * .63 : t, aspect)
+          // Project the free edge onto the stationary paper, away from the window.
+          const tip = edge.x + edge.z * .46
+          shadow.style.transform = `scaleX(${tip})`
+          shadow.style.opacity = Math.sin(progress * Math.PI) * .32
           renderer.render(scene, camera)
         }
         draw(0)
         clearTimeout(timeout)
-        spread.append(canvas)
+        spread.append(shadow, canvas)
         leaf.dataset.paper = 'active'
         let start
         function tick(now) {
@@ -138,6 +157,7 @@ export function createPaper() {
         clearTimeout(timeout)
         cancelAnimationFrame(frame)
         canvas.remove()
+        shadow.remove()
         textures.forEach(texture => texture.dispose())
         uniforms.recto.value = uniforms.verso.value = null
       }
