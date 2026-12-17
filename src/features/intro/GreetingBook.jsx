@@ -39,14 +39,14 @@ function Page({ index }) {
   )
 }
 
-export function BookTitle() {
+export function BookTitle({ emblem }) {
   return (
     <div className="book-title">
-      <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.2">
+      {emblem ?? <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="1.2">
         <circle cx="60" cy="37" r="29" />
         <circle cx="60" cy="30" r="8" fill="currentColor" />
         <path d="M10 51 39 33 63 49 83 37 110 51M24 56 49 43 74 57 93 47M42 55Q54 51 62 57T79 59" />
-      </svg>
+      </svg>}
       <p>{SITE.name}</p>
       <span>— ✧ —</span>
     </div>

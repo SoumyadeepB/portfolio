@@ -124,10 +124,9 @@ html:has(.reader[open]) { overflow: hidden; }
 }
 .reader-page {
   --ink: #283a32;
-  --sky: #fff7e7;
-  --ridge: #ab5650;
-  --sun: #f8b562;
-  background: linear-gradient(180deg, var(--sky) 58%, color-mix(in srgb,var(--ridge) 18%,var(--sky)));
+  --paper: #fff7e7;
+  --plate: #21594b;
+  background: linear-gradient(180deg, var(--paper) 58%, color-mix(in srgb,var(--plate) 8%,var(--paper)));
   color: var(--ink);
   position: relative;
   overflow: hidden;
@@ -136,11 +135,11 @@ html:has(.reader[open]) { overflow: hidden; }
   padding: clamp(1rem, 4vh, 2.8rem) 8% 0;
   border-radius: .65rem 0 0 .65rem;
 }
-.reader-page[data-light="morning"] { --sky: #f9f7e6; --ridge: #396953; }
-.reader-page[data-light="noon"] { --sky: #edf6f3; --ridge: #25677a; }
-.reader-page[data-light="gold"] { --sky: #fff2d8; --ridge: #985626; }
-.reader-page[data-light="dusk"] { --sky: #f6eae7; --ridge: #664e69; }
-.reader-page[data-light="night"] { --sky: #182941; --ink: #fff3dc; --ridge: #071427; --sun: #fff2cd; }
+.reader-page[data-light="morning"] { --paper: #f9f7e6; --plate: #396953; }
+.reader-page[data-light="noon"] { --paper: #edf6f3; --plate: #25677a; }
+.reader-page[data-light="gold"] { --paper: #fff2d8; --plate: #985626; }
+.reader-page[data-light="dusk"] { --paper: #f6eae7; --plate: #664e69; }
+.reader-page[data-light="night"] { --paper: #182941; --ink: #fff3dc; --plate: #9dcfc3; }
 .reader-page.right { border-radius: 0 .65rem .65rem 0; }
 .reader-page::before, .reader-page::after {
   content: "";
@@ -166,19 +165,29 @@ html:has(.reader[open]) { overflow: hidden; }
   filter: blur(6px);
 }
 .reader-page.left::after { transform: scaleX(-1); }
-.reader-horizon { position: absolute; bottom: 0; left: 0; width: 200%; height: 20%; color: var(--ridge); }
-.reader-horizon::before {
-  content: "";
+.signal-plate {
   position: absolute;
-  width: min(8%, 10vh);
-  aspect-ratio: 1;
-  left: 15%;
-  bottom: 38%;
-  border-radius: 50%;
-  background: var(--sun);
+  bottom: 1.5%;
+  width: 100%;
+  left: 0;
+  height: 20%;
+  color: var(--plate);
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 16%, transparent) .65px, transparent .9px) center / 12px 12px;
+  mask-image: linear-gradient(transparent, black 14%, black 91%, transparent);
 }
-.reader-land { position: relative; width: 100%; height: 100%; }
-.right .reader-horizon { left: -100%; }
+.signal-plate svg:first-child { width: 100%; height: 100%; }
+.signal-instrument {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  height: 70%;
+  width: 19%;
+}
+.signal-trace { stroke-dasharray: .04 .96; stroke-width: 2; animation: trace-bus 6s linear infinite; }
+@keyframes trace-bus { to { stroke-dashoffset: -1; } }
+.reader-spread:has(.reader-turn) .signal-trace { animation: none; opacity: 0; }
 .reader-page header {
   display: flex;
   justify-content: space-between;
@@ -204,7 +213,7 @@ html:has(.reader[open]) { overflow: hidden; }
 .reader-links { display: flex; gap: .7rem 1rem; flex-wrap: wrap; }
 .reader-portrait { width: 6rem; height: 6rem; border-radius: 50%; object-fit: cover; }
 .reader-award { max-height: 18vh; margin-block: 1rem; }
-.reader-copy .project-figure { width: min(100%, 22vh); margin: auto; color: #255b43; --bg-card: var(--sky); --accent: #255b43; --text-primary: var(--ink); --text-secondary: var(--ink); }
+.reader-copy .project-figure { width: min(100%, 22vh); margin: auto; color: #255b43; --bg-card: var(--paper); --accent: #255b43; --text-primary: var(--ink); --text-secondary: var(--ink); }
 .contents-line { display: flex; width: 100%; align-items: center; justify-content: space-between; border-bottom: 1px dotted #483f3940; }
 .contents-line span { font: .75rem var(--font-mono); }
 .reader-still { position: absolute; inset: 0 50% 0 0; pointer-events: none; }
@@ -247,7 +256,6 @@ html:has(.reader[open]) { overflow: hidden; }
   .reader-page.left { border-radius: .6rem; }
   .reader-spread.mobile-arrival > .left { animation: reader-arrive .36s var(--ease-out); }
   .reader-page.left::after { transform: none; }
-  .reader-horizon { width: 120%; }
   .reader-copy { font-size: 1rem; }
 }
 @keyframes reader-arrive { from { opacity: .6; transform: translateX(8px); } }

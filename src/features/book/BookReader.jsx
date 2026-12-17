@@ -2,27 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookTitle } from '../intro/GreetingBook'
 import { contents, pages } from './pages'
+import { SignalEmblem, SignalPlate } from './SignalPlate'
 import './reader.css'
 
 const narrow = window.matchMedia('(max-width: 800px)')
 const stops = [{ name: 'Cover', page: -1 }, ...contents]
 const number = n => String(n).padStart(2, '0')
-
-function Landscape() {
-  return (
-    <svg className="reader-land" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="currentColor" opacity=".22" d="M0 102 91 59 202 111 324 39 415 89 508 66 621 95 795 22 1000 106V200H0Z" />
-      <path fill="currentColor" opacity=".36" d="M0 69Q125 73 266 123T580 99Q690 68 827 104T1000 80V200H0Z" />
-      <path fill="currentColor" opacity=".6" d="M0 105Q99 82 285 144T607 127Q748 74 1000 134V200H0Z" />
-      <path fill="currentColor" d="M0 111Q122 134 233 166T534 164Q748 142 831 160T1000 123V200H0Z" />
-      {Array.from({ length: 45 }, (_, i) => {
-        const x = i * 137 % 1000
-        return <path key={i} transform={`translate(${x} 200) scale(${.35 + (i * 7 % 13) / 16})`}
-          fill="currentColor" d="M-15 0 -7-20 -12-18 -5-38 -9-35 0-68 9-35 5-38 12-18 7-20 15 0Z" />
-      })}
-    </svg>
-  )
-}
 
 function Leaf({ index, go, side }) {
   const page = pages[index]
@@ -38,7 +23,7 @@ function Leaf({ index, go, side }) {
           </button>
         )) : page.body}
       </div>
-      <div className="reader-horizon"><Landscape /></div>
+      <SignalPlate chapter={page.name} project={page.project} index={index} />
     </article>
   )
 }
@@ -132,7 +117,7 @@ export default function BookReader({ onClose }) {
           touch.current = null
         }}>
         {cover ? (
-          <button className="reader-cover" onClick={advance} aria-label="Open book"><BookTitle /></button>
+          <button className="reader-cover" onClick={advance} aria-label="Open book"><BookTitle emblem={<SignalEmblem />} /></button>
         ) : (
           <div className={`reader-spread ${previous === -1 ? 'reader-opening' : ''} ${single && !paper.current ? 'mobile-arrival' : ''}`} key={start}>
             <Leaf index={start} side="left" go={go} />
@@ -145,7 +130,7 @@ export default function BookReader({ onClose }) {
             {previous !== null && (
               <div ref={leaf} className={`reader-turn ${forward ? 'forward' : 'backward'}`} aria-hidden="true" inert=""
                 onAnimationEnd={e => { if (e.target === e.currentTarget) setPrevious(null) }}>
-                {previous === -1 ? <div className="reader-jacket"><BookTitle /></div> :
+                {previous === -1 ? <div className="reader-jacket"><BookTitle emblem={<SignalEmblem />} /></div> :
                   <Leaf index={previous + (forward && !single ? 1 : 0)} side={forward && !single ? 'right' : 'left'} />}
                 <Leaf index={start + (forward || single ? 0 : 1)} side={forward || single ? 'left' : 'right'} />
               </div>

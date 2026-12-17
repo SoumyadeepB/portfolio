@@ -41,9 +41,9 @@ export const chapters = [
     { title: 'Areas of focus', body: HERO_CAPABILITIES.map(item => <div key={item.label}><h3>{item.label}</h3><p>{item.value}</p></div>) },
   ] },
   { name: 'Projects', light: 'morning', leaves: PROJECTS.flatMap(project => [
-    { title: project.title, body: <><h3>{project.category}</h3><p>{project.summary}</p>
+    { project: project.slug, title: project.title, body: <><h3>{project.category}</h3><p>{project.summary}</p>
       <ProjectFigure slug={project.slug} /></> },
-    { title: 'Field notes', body: <><Notes items={project.log} /><h3>Tools & methods</h3><p>{project.stack.join(' · ')}</p></> },
+    { project: project.slug, title: 'Field notes', body: <><Notes items={project.log} /><h3>Tools & methods</h3><p>{project.stack.join(' · ')}</p></> },
   ]) },
   { name: 'Experience', light: 'noon', leaves: EXPERIENCE.flatMap(job =>
     Array.from({ length: Math.ceil(job.highlights.length / 3) }, (_, i) => ({
