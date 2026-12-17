@@ -1,0 +1,1 @@
+import{r as e}from"./index-DOUxf9Iy.js";function r(o){e.useEffect(()=>{var t;location.hash==="#"+o&&window.scrollY===0&&((t=document.getElementById(o))==null||t.scrollIntoView({behavior:"instant"}))},[o])}export{r as u};
