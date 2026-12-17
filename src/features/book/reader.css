@@ -203,9 +203,31 @@ html:has(.reader[open]) { overflow: hidden; }
 }
 @media (max-width: 800px) {
   .reader-spread { width: min(91vw, 32rem); height: min(98%, 46rem); grid-template-columns: 1fr; }
-  .reader-page.left { border-radius: .6rem; animation: reader-arrive .36s var(--ease-out); }
+  .reader-page.left { border-radius: .6rem; }
+  .reader-spread.mobile-arrival > .left { animation: reader-arrive .36s var(--ease-out); }
   .reader-page.left::after { transform: none; }
   .reader-horizon { width: 120%; }
   .reader-copy { font-size: 1rem; }
 }
 @keyframes reader-arrive { from { opacity: .6; transform: translateX(8px); } }
+.paper-canvas {
+  position: absolute;
+  inset: -5% 0;
+  width: 100%;
+  height: 110%;
+  pointer-events: none;
+}
+.reader-turn[data-paper] { animation: none; }
+.reader-turn[data-paper="active"] { visibility: hidden; }
+.reader-turn .reader-copy { scrollbar-width: none; }
+.reader-spread .figure-enter { animation: none; }
+.paper-canvas { animation: sheet-shadow .78s ease-in-out both; }
+@keyframes sheet-shadow {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  45% { filter: drop-shadow(5px 10px 12px #21180742); }
+}
+@media (max-width: 800px) {
+  .paper-canvas { animation-duration: .51s; }
+  .reader-turn, .reader-turn.backward, .reader-still.backward { inset: 0; }
+  .reader-turn.backward[data-paper="preparing"] { opacity: 0; }
+}

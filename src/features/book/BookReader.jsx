@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookTitle } from '../intro/GreetingBook'
 import { contents, pages } from './pages'
@@ -46,6 +46,8 @@ function Leaf({ index, go, side }) {
 export default function BookReader({ onClose }) {
   const dialog = useRef(null)
   const touch = useRef(null)
+  const paper = useRef(null)
+  const leaf = useRef(null)
   const [single, setSingle] = useState(narrow.matches)
   const [position, setPosition] = useState(-1)
   const [previous, setPrevious] = useState(null)
@@ -55,6 +57,24 @@ export default function BookReader({ onClose }) {
   const chapter = cover ? 'Cover' : pages[position].name
   const last = start + step >= pages.length
   const forward = previous < start
+
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let closed = false
+    import('./paper').then(({ createPaper }) => {
+      if (!closed) paper.current = createPaper()
+    }).catch(() => { /* The DOM page turn remains available. */ })
+    return () => {
+      closed = true
+      paper.current?.dispose()
+      paper.current = null
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    if (previous == null || previous < 0 || !paper.current || !leaf.current) return
+    return paper.current.turn(leaf.current, forward, single, () => setPrevious(null))
+  }, [previous, start, forward, single])
 
   useEffect(() => {
     const element = dialog.current
@@ -76,7 +96,9 @@ export default function BookReader({ onClose }) {
     if (dialog.current.querySelector('.reader-stage').contains(document.activeElement)) {
       dialog.current.focus({ preventScroll: true })
     }
-    setPrevious(next >= 0 && !single && Math.floor(next / step) !== start / step ? start : null)
+    const animate = next >= 0 && Math.floor(next / step) !== start / step &&
+      (!single || (!cover && paper.current)) && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    setPrevious(animate ? start : null)
     setPosition(next)
   }
   const advance = () => { if (!last) go(cover ? 0 : start + step) }
@@ -111,20 +133,20 @@ export default function BookReader({ onClose }) {
         {cover ? (
           <button className="reader-cover" onClick={advance} aria-label="Open book"><BookTitle /></button>
         ) : (
-          <div className={`reader-spread ${previous === -1 ? 'reader-opening' : ''}`} key={start}>
+          <div className={`reader-spread ${previous === -1 ? 'reader-opening' : ''} ${single && !paper.current ? 'mobile-arrival' : ''}`} key={start}>
             <Leaf index={start} side="left" go={go} />
             {!single && <Leaf index={start + 1} side="right" go={go} />}
-            {previous !== null && previous >= 0 && (
+            {previous !== null && previous >= 0 && (!single || !forward) && (
               <div className={`reader-still ${forward ? 'forward' : 'backward'}`} inert="" aria-hidden="true">
-                <Leaf index={previous + (forward ? 0 : 1)} side={forward ? 'left' : 'right'} />
+                <Leaf index={previous + (forward || single ? 0 : 1)} side={forward || single ? 'left' : 'right'} />
               </div>
             )}
             {previous !== null && (
-              <div className={`reader-turn ${forward ? 'forward' : 'backward'}`} aria-hidden="true" inert=""
+              <div ref={leaf} className={`reader-turn ${forward ? 'forward' : 'backward'}`} aria-hidden="true" inert=""
                 onAnimationEnd={e => { if (e.target === e.currentTarget) setPrevious(null) }}>
                 {previous === -1 ? <div className="reader-jacket"><BookTitle /></div> :
-                  <Leaf index={previous + (forward ? 1 : 0)} side={forward ? 'right' : 'left'} />}
-                <Leaf index={start + (forward ? 0 : 1)} side={forward ? 'left' : 'right'} />
+                  <Leaf index={previous + (forward && !single ? 1 : 0)} side={forward && !single ? 'right' : 'left'} />}
+                <Leaf index={start + (forward || single ? 0 : 1)} side={forward || single ? 'left' : 'right'} />
               </div>
             )}
           </div>
