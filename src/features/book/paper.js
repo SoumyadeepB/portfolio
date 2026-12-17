@@ -2,6 +2,7 @@ import {
   CanvasTexture, DoubleSide, Mesh, OrthographicCamera, PlaneGeometry,
   Scene, ShaderMaterial, WebGLRenderer, LinearFilter,
 } from 'three'
+import { gsap } from 'gsap'
 import { toCanvas } from 'html-to-image'
 
 const columns = 56
@@ -92,25 +93,61 @@ export function createPaper() {
   renderer.compile(scene, camera)
 
   return {
-    turn(leaf, forward, single, done) {
+    turn(leaf, forward, single, done, drag) {
       const spread = leaf.parentElement
       let cancelled = false
       let frame
+      let tween
+      // A live drag may end before the page textures have finished decoding.
+      const motion = { progress: 0 }
+      let paint = progress => {
+        const angle = (forward ? -1 : 1) * progress * (single ? 90 : 180)
+        leaf.style.transform = `rotateY(${angle}deg)`
+      }
+      const render = () => {
+        const lift = Math.sin(motion.progress * Math.PI)
+        spread.style.scale = 1 - lift * (single ? .012 : .022)
+        spread.style.translate = `${lift * (forward ? -0.4 : 0.4)}% 0`
+        paint(motion.progress)
+      }
+      const settle = () => {
+        cancelAnimationFrame(frame)
+        const target = drag && !drag.commit ? 0 : 1
+        const distance = Math.abs(target - motion.progress)
+        tween = gsap.to(motion, {
+          progress: target,
+          duration: drag ? .19 + distance * .35 : single ? .51 : .78,
+          ease: drag ? 'power2.out' : 'power1.inOut',
+          onUpdate: render,
+          onComplete: done,
+        })
+      }
+      if (drag) {
+        drag.update = () => {
+          motion.progress = drag.progress
+          cancelAnimationFrame(frame)
+          frame = requestAnimationFrame(render)
+        }
+        drag.release = settle
+        drag.update()
+        if (drag.commit !== undefined) settle()
+      }
       const textures = []
       const fallback = () => {
         if (!cancelled) {
           canvas.remove()
           shadow.remove()
-          delete leaf.dataset.paper
+          if (!drag) delete leaf.dataset.paper
+          else leaf.dataset.paper = 'manual'
         }
       }
       leaf.dataset.paper = 'preparing'
-      const timeout = setTimeout(fallback, 260)
+      const timeout = setTimeout(fallback, drag ? 550 : 260)
       const [front, back] = leaf.children
       // Only the recto enters the viewport in single-page mode.
       const faces = single ? [forward ? front : back] : [front, back]
       Promise.all(faces.map(capture)).then(images => {
-        if (cancelled || !leaf.dataset.paper || context.isContextLost()) return
+        if (cancelled || leaf.dataset.paper !== 'preparing' || context.isContextLost()) return
         if (!forward) images.reverse()
         for (const image of images) {
           const texture = new CanvasTexture(image)
@@ -137,23 +174,22 @@ export function createPaper() {
           shadow.style.opacity = Math.sin(progress * Math.PI) * .32
           renderer.render(scene, camera)
         }
-        draw(0)
+        paint = draw
+        render()
         clearTimeout(timeout)
         spread.append(shadow, canvas)
         leaf.dataset.paper = 'active'
-        let start
-        function tick(now) {
-          if (context.isContextLost()) return done()
-          start ??= now
-          const progress = Math.min(1, (now - start) / (single ? 510 : 780))
-          draw(progress * progress * (3 - 2 * progress))
-          if (progress < 1) frame = requestAnimationFrame(tick)
-          else done()
-        }
-        frame = requestAnimationFrame(tick)
+        if (!drag) settle()
       }).catch(fallback)
       return () => {
         cancelled = true
+        tween?.kill()
+        spread.style.removeProperty('scale')
+        spread.style.removeProperty('translate')
+        if (drag) {
+          drag.update = null
+          drag.release = null
+        }
         clearTimeout(timeout)
         cancelAnimationFrame(frame)
         canvas.remove()

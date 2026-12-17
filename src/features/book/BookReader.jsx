@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { BookTitle } from '../intro/GreetingBook'
 import { contents, pages } from './pages'
 import { SignalEmblem, SignalPlate } from './SignalPlate'
+import { usePageDrag } from './usePageDrag'
 import './reader.css'
 
 const narrow = window.matchMedia('(max-width: 800px)')
@@ -30,17 +31,18 @@ function Leaf({ index, go, side }) {
 
 export default function BookReader({ onClose }) {
   const dialog = useRef(null)
-  const touch = useRef(null)
+  const [drag, setDrag] = useState(null)
   const paper = useRef(null)
   const leaf = useRef(null)
   const [single, setSingle] = useState(narrow.matches)
   const [position, setPosition] = useState(-1)
   const [previous, setPrevious] = useState(null)
   const step = single ? 1 : 2
-  const start = position < 0 ? -1 : position - position % step
+  const current = position < 0 ? -1 : position - position % step
+  const start = drag?.target ?? current
   const cover = start < 0
   const chapter = cover ? 'Cover' : pages[position].name
-  const last = start + step >= pages.length
+  const last = current + step >= pages.length
   const forward = previous < start
 
   useEffect(() => {
@@ -58,13 +60,18 @@ export default function BookReader({ onClose }) {
 
   useLayoutEffect(() => {
     if (previous == null || previous < 0 || !paper.current || !leaf.current) return
-    return paper.current.turn(leaf.current, forward, single, () => setPrevious(null))
-  }, [previous, start, forward, single])
+    return paper.current.turn(leaf.current, forward, single, () => {
+      if (drag?.commit) setPosition(drag.target)
+      setDrag(null)
+      setPrevious(null)
+    }, drag)
+  }, [previous, start, forward, single, drag])
 
   useEffect(() => {
     const element = dialog.current
     element.showModal()
     const resize = () => {
+      setDrag(null)
       setSingle(narrow.matches)
       setPrevious(null)
     }
@@ -77,7 +84,7 @@ export default function BookReader({ onClose }) {
 
   function go(target) {
     const next = Math.max(-1, Math.min(target, pages.length - 1))
-    if (next === position) return
+    if (drag || next === position) return
     if (dialog.current.querySelector('.reader-stage').contains(document.activeElement)) {
       dialog.current.focus({ preventScroll: true })
     }
@@ -88,6 +95,14 @@ export default function BookReader({ onClose }) {
   }
   const advance = () => { if (!last) go(cover ? 0 : start + step) }
   const back = () => go(start - step)
+
+  const gestures = usePageDrag({
+    start, step, last, paper, go, busy: previous !== null,
+    begin: gesture => {
+      setPrevious(start)
+      setDrag(gesture)
+    },
+  })
 
   function keydown(event) {
     if (event.target.tagName === 'SELECT') return
@@ -104,18 +119,10 @@ export default function BookReader({ onClose }) {
           onChange={e => go(stops[e.target.selectedIndex].page)}>
           {stops.map(item => <option key={item.name}>{item.name}</option>)}
         </select>
-        <span className="reader-count" aria-live="polite">{cover ? 'Open book' : `${number(start + 1)}${single ? '' : ' – ' + number(start + 2)} / ${pages.length}`}</span>
+        <span className="reader-count" aria-live="polite">{cover ? 'Open book' : `${number(current + 1)}${single ? '' : ' – ' + number(current + 2)} / ${pages.length}`}</span>
         <button onClick={onClose}>Close book <span aria-hidden="true">×</span></button>
       </div>
-      <div className="reader-stage"
-        onTouchStart={e => { touch.current = e.touches[0] }}
-        onTouchEnd={e => {
-          if (!touch.current) return
-          const dx = e.changedTouches[0].clientX - touch.current.clientX
-          const dy = e.changedTouches[0].clientY - touch.current.clientY
-          if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) dx < 0 ? advance() : back()
-          touch.current = null
-        }}>
+      <div className="reader-stage" {...gestures} data-dragging={Boolean(drag)}>
         {cover ? (
           <button className="reader-cover" onClick={advance} aria-label="Open book"><BookTitle emblem={<SignalEmblem />} /></button>
         ) : (

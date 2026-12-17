@@ -95,6 +95,14 @@ html:has(.reader[open]) { overflow: hidden; }
   .reader-count { position: static; transform: none; }
 }
 .reader-stage { display: grid; place-items: center; min-height: 0; grid-template-rows: 100%; }
+.reader-spread { touch-action: pan-y pinch-zoom; cursor: grab; }
+.reader-spread img { -webkit-user-drag: none; }
+.reader-copy { cursor: text; }
+.reader-copy a { cursor: pointer; }
+.reader-stage[data-dragging="true"], .reader-stage[data-dragging="true"] * {
+  cursor: grabbing;
+  user-select: none;
+}
 .reader-cover {
   position: relative;
   container-type: inline-size;
